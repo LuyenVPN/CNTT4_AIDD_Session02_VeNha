@@ -7,7 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `80338bd` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; cả 3 test phần A và 4 test cũ đều qua; thử `filterByStatus(tasks, ' Done ')` trả về `T3`, không làm đổi danh sách gốc. |
 | 2 | B | `23cf721` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa `src/report.js`, dùng ngày giờ máy và xử lý `done !== true`, thiếu hạn/người phụ trách; cả 2 test phần B qua; thử `now` không hợp lệ ném lỗi `Thời điểm không hợp lệ`. |
 | 3 | C | `6c64c5b` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`; cả 3 test phần C qua; thử chuỗi toàn dấu cách `'   '` và chuỗi dài > 60 ký tự đều báo đúng thông báo lỗi, danh sách gốc giữ nguyên. |
-
+| - | D | `ccd65ee` | Không dùng agent | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Tự viết hàm `renderTabs` trong `src/tabs.js`; toàn bộ 14/14 test qua; thử `renderTabs(tasks, 'ACTIVE')` trả về đúng `Tất cả (6) · [Đang làm (5)] · Đã xong (1)`. |
 
 ## Yêu cầu đã gửi
 
