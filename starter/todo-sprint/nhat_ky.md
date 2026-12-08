@@ -5,6 +5,8 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
 | 1 | A | `80338bd` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; cả 3 test phần A và 4 test cũ đều qua; thử `filterByStatus(tasks, ' Done ')` trả về `T3`, không làm đổi danh sách gốc. |
+| 2 | B | `23cf721` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa `src/report.js`, dùng ngày giờ máy và xử lý `done !== true`, thiếu hạn/người phụ trách; cả 2 test phần B qua; thử `now` không hợp lệ ném lỗi `Thời điểm không hợp lệ`. |
+
 
 ## Yêu cầu đã gửi
 
@@ -17,3 +19,13 @@ Quy tắc:
 - Một việc đã xong khi và chỉ khi t.done === true; mọi giá trị khác (false, thiếu trường done, 'false', 1, ...) là chưa xong.
 - Chuẩn hóa status: nếu là chuỗi thì trim() và toLowerCase(); sau đó 'active' trả việc chưa xong, 'done' trả việc đã xong, 'all' hoặc mọi giá trị khác (không truyền, null, số, chuỗi lạ) trả mọi việc, không ném lỗi.
 - Luôn trả mảng mới, giữ nguyên thứ tự gốc, không làm biến đổi mảng tasks hay phần tử bên trong.
+
+### Lượt 2
+
+Chỉ sửa hàm countOverdueByAssignee(tasks, now) trong src/report.js, không sửa tệp khác.
+Quy tắc:
+- Nếu now không phải Date hợp lệ (ví dụ !(now instanceof Date) || Number.isNaN(now.getTime())), ném lỗi new Error('Thời điểm không hợp lệ').
+- Lấy ngày hiện tại theo giờ máy dạng YYYY-MM-DD (dùng getFullYear, getMonth + 1, getDate, không dùng UTC).
+- Việc quá hạn khi t.done !== true, t.due là chuỗi không rỗng (null, '', undefined không tính) và t.due < today (đúng ngày hôm nay chưa quá hạn).
+- Tên người phụ trách: nếu typeof t.assignee === 'string' và t.assignee.trim() !== '' thì dùng t.assignee.trim(), ngược lại dùng 'Chưa giao'.
+- Trả về object { [tên]: sốViệc } chỉ gồm người có số việc quá hạn >= 1; không có thì trả {}. Không làm biến đổi tasks hay phần tử bên trong.
