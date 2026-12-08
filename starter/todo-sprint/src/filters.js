@@ -8,6 +8,9 @@ function overdue(tasks, now) {
   const today = todayLocal(now);
   return tasks.filter(t => !t.done && t.due < today);
 }
+function isDoneTask(task) {
+  return Boolean(task && task.done === true);
+}
 /**
  * Phần A. Lọc danh sách việc theo trạng thái.
  * @param {Array} tasks danh sách việc
@@ -15,6 +18,14 @@ function overdue(tasks, now) {
  * @returns {Array} danh sách việc sau khi lọc
  */
 function filterByStatus(tasks, status) {
-  throw new Error('Chưa làm');
+  const list = Array.isArray(tasks) ? tasks : [];
+  const normalized = typeof status === 'string' ? status.trim().toLowerCase() : '';
+  if (normalized === 'active') {
+    return list.filter(t => !isDoneTask(t));
+  }
+  if (normalized === 'done') {
+    return list.filter(t => isDoneTask(t));
+  }
+  return list.slice();
 }
 module.exports = { todayLocal, overdue, filterByStatus };
