@@ -6,6 +6,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 |---|---|---|---|---|---|---|---|
 | 1 | A | `80338bd` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; cả 3 test phần A và 4 test cũ đều qua; thử `filterByStatus(tasks, ' Done ')` trả về `T3`, không làm đổi danh sách gốc. |
 | 2 | B | `23cf721` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa `src/report.js`, dùng ngày giờ máy và xử lý `done !== true`, thiếu hạn/người phụ trách; cả 2 test phần B qua; thử `now` không hợp lệ ném lỗi `Thời điểm không hợp lệ`. |
+| 3 | C | `6c64c5b` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`; cả 3 test phần C qua; thử chuỗi toàn dấu cách `'   '` và chuỗi dài > 60 ký tự đều báo đúng thông báo lỗi, danh sách gốc giữ nguyên. |
 
 
 ## Yêu cầu đã gửi
@@ -29,3 +30,12 @@ Quy tắc:
 - Việc quá hạn khi t.done !== true, t.due là chuỗi không rỗng (null, '', undefined không tính) và t.due < today (đúng ngày hôm nay chưa quá hạn).
 - Tên người phụ trách: nếu typeof t.assignee === 'string' và t.assignee.trim() !== '' thì dùng t.assignee.trim(), ngược lại dùng 'Chưa giao'.
 - Trả về object { [tên]: sốViệc } chỉ gồm người có số việc quá hạn >= 1; không có thì trả {}. Không làm biến đổi tasks hay phần tử bên trong.
+
+### Lượt 3
+
+Chỉ sửa hàm renameTask(list, id, newTitle) trong src/tasks.js, giữ nguyên mảng tasks và hàm markDone, không sửa tệp khác.
+Quy tắc:
+- Nếu typeof newTitle !== 'string' hoặc newTitle.trim().length === 0, ném lỗi new Error('Tiêu đề phải là chuỗi khác rỗng').
+- Gọi trimmed = newTitle.trim(). Nếu trimmed.length > 60, ném lỗi new Error('Tiêu đề tối đa 60 ký tự').
+- Tìm việc có t.id === id; nếu không có việc nào khớp, ném lỗi new Error(`Không có việc ${id}`).
+- Trả về mảng mới với bản sao các phần tử, trong đó việc khớp id có title là trimmed, giữ nguyên các trường khác và giữ nguyên danh sách gốc.
